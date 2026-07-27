@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三国演义 — Romance of the Three Kingdoms</title>
+  <meta name="description" content="A bilingual retelling of the Chinese classic '三国演义' (Romance of the Three Kingdoms) with gongbi heavy-colour illustrations, narration, and pinyin.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&family=ZCOOL+XiaoWei&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       ATMOSPHERE — Dark Silk Glow + Particles
+       ════════════════════════════════════════════ -->
+  <div class="silk-glow" aria-hidden="true"></div>
+  <div class="particles-layer" id="particlesLayer" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       HERO — Bronze Tripod in darkness
+       ════════════════════════════════════════════ -->
+  <section id="hero" class="hero" aria-label="Title screen">
+    <!-- SVG Bronze Tripod (鼎) -->
+    <div class="hero__content">
+      <div class="hero__ding" aria-hidden="true">
+        <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Legs -->
+          <rect x="28" y="95" width="8" height="40" rx="2" fill="#C9A24B" opacity="0.7"/>
+          <rect x="56" y="95" width="8" height="45" rx="2" fill="#C9A24B" opacity="0.7"/>
+          <rect x="84" y="95" width="8" height="40" rx="2" fill="#C9A24B" opacity="0.7"/>
+          <!-- Body -->
+          <rect x="18" y="50" width="84" height="48" rx="4" fill="#C9A24B" opacity="0.15" stroke="#C9A24B" stroke-width="1.5"/>
+          <!-- Decorative band -->
+          <rect x="18" y="62" width="84" height="12" rx="2" fill="#C9A24B" opacity="0.1"/>
+          <!-- Handles -->
+          <path d="M18 55 Q8 55 8 65 Q8 75 18 75" stroke="#C9A24B" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <path d="M102 55 Q112 55 112 65 Q112 75 102 75" stroke="#C9A24B" stroke-width="1.5" fill="none" opacity="0.5"/>
+          <!-- Rim -->
+          <rect x="14" y="45" width="92" height="8" rx="3" fill="#C9A24B" opacity="0.2" stroke="#C9A24B" stroke-width="1"/>
+          <!-- Incense smoke -->
+          <path d="M55 45 Q52 30 56 20" stroke="#EBE7DC" stroke-width="0.8" fill="none" opacity="0.15"/>
+          <path d="M60 45 Q58 25 62 12" stroke="#EBE7DC" stroke-width="0.8" fill="none" opacity="0.12"/>
+          <path d="M65 45 Q63 32 67 18" stroke="#EBE7DC" stroke-width="0.8" fill="none" opacity="0.1"/>
+        </svg>
+      </div>
+
+      <div class="hero__seal" aria-hidden="true">蜀 · 魏 · 吴</div>
+      <h1 class="hero__title-zh">三国演义</h1>
+      <h2 class="hero__title-en">Romance of the Three Kingdoms</h2>
+      <p class="hero__pinyin">Sān Guó Yǎn Yì</p>
+      <button id="begin-btn" class="hero__cta" aria-label="Open the scroll and begin">
+        <span class="hero__cta-sub">Open the Scroll</span>
+        <span>开卷</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       HEADER BAR — Fixed top strip
+       ════════════════════════════════════════════ -->
+  <header class="header" id="header" aria-label="Controls">
+    <div class="header__inner">
+      <div class="header__brand">
+        <div class="header__seal" aria-hidden="true">三</div>
+        <span class="header__title">三国演义</span>
+      </div>
+
+      <!-- Chapter nav tray -->
+      <nav class="chapter-tray" id="chapterTray" aria-label="Chapter navigation"></nav>
+
+      <!-- Controls -->
+      <div class="controls">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button id="langEn" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button id="langZh" class="lang-btn active" data-lang="zh" aria-pressed="true">中文</button>
+        </div>
+        <button id="autoplayBtn" class="autoplay-btn" title="Toggle auto-play" aria-label="Toggle auto-play">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10,8 16,12 10,16" fill="currentColor"/>
+          </svg>
+          <span>AUTO</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════
+       TRIP PROGRESS BAR (问鼎)
+       ════════════════════════════════════════════ -->
+  <div class="trip-progress" id="tripProgress" aria-hidden="true">
+    <div class="trip-progress__bar" id="tripBar"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       MAIN STORY CONTAINER
+       ════════════════════════════════════════════ -->
+  <main class="story" id="story" aria-label="Story">
+    <!-- Chapters rendered by JS -->
+  </main>
+
+  <!-- ════════════════════════════════════════════
+       WAR-DRUM — Fixed bottom audio console (战鼓 / 擂鼓)
+       ════════════════════════════════════════════ -->
+  <div class="drum" id="drum">
+    <div class="drum__inner">
+      <div class="drum__label">
+        <span class="drum__label-ch" id="drumLabelZh">第一章</span>
+        <span id="drumLabelEn">Ch 1</span>
+      </div>
+
+      <button class="drum__play" id="drumPlay" aria-label="Play / Pause">
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+      </button>
+
+      <div class="drum__band" id="drumBand">
+        <div class="drum__fill" id="drumFill"></div>
+        <div class="drum__cursor" id="drumCursor"></div>
+      </div>
+
+      <span class="drum__time" id="drumTime">0:00</span>
+
+      <div class="drum__nav">
+        <button id="prevBtn" aria-label="Previous chapter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button id="nextBtn" aria-label="Next chapter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════ -->
+  <footer class="footer">
+    <p>《三国演义》 · 罗贯中 · 中国四大名著之一</p>
+    <p>Crafted with 🤖 <a href="https://pi.dev" target="_blank" rel="noopener">Pi</a> | <a href="https://mimo.mi.com/" target="_blank" rel="noopener">MiMo</a></p>
+    <p>A bilingual webbook · MIT License</p>
+  </footer>
+
+  <!-- Audio (hidden — must be before scripts so DOM refs resolve) -->
+  <audio id="audioPlayer" preload="none" style="display:none"></audio>
+
+  <!-- ════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════ -->
+  <script src="js/story-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

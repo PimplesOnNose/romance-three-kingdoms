@@ -1,0 +1,659 @@
+/* ===========================================================
+   三国演义 — Romance of the Three Kingdoms
+   Míng-Gongbi Theme · Trichrome Kingdom Palette · Dark Silk Ground
+   =========================================================== */
+
+/* ─── CSS Variables ─────────────────────────────────────── */
+:root {
+  /* Míng silk ground */
+  --silk-dark:       #1A1A22;
+  --silk-mid:        #252533;
+  --silk-edge:       #322E3D;
+
+  /* Wèi 曹魏 — Water → Black */
+  --wei-ink:         #1E2530;
+  --wei-slate:       #3A4055;
+  --wei-deep:        #0E1118;
+
+  /* Shǔ 蜀汉 — Fire → Cinnabar */
+  --shu-cinnabar:    #B0411C;
+  --shu-deep:        #7E2A12;
+  --shu-glow:        rgba(176,65,28,0.26);
+
+  /* Wú 东吴 — Wood → Jade */
+  --wu-jade:         #2F6E5E;
+  --wu-azure:        #1D4F5E;
+  --wu-deep:         #103935;
+
+  /* Gold — the unifier (imperial seal / 玉玺) */
+  --gold:            #C9A24B;
+  --gold-bright:     #EDC766;
+  --gold-glow:       rgba(201,162,75,0.22);
+
+  /* Ink / chalk (text) */
+  --ink:             #121016;
+  --ink-soft:        #8A8490;
+  --ink-mist:        #6A6470;
+  --chalk-white:     #EBE7DC;
+  --chalk-muted:     #B7B2A4;
+
+  /* Atmospheric */
+  --mist:            rgba(47,110,94,0.07);
+  --shadow:          rgba(0,0,0,0.25);
+  --shadow-strong:   rgba(0,0,0,0.40);
+
+  /* Semantic shortcuts */
+  --bg:              var(--silk-dark);
+  --text:            var(--chalk-white);
+  --text-light:      var(--ink-soft);
+  --text-mist:       var(--ink-mist);
+
+  /* Typography */
+  --font-en:         'Cormorant Garamond', Georgia, serif;
+  --font-zh:         'Noto Serif SC', 'Songti SC', serif;
+  --font-brush:      'Ma Shan Zheng', cursive;
+  --font-seal:       'ZCOOL XiaoWei', serif;
+  --font-ui:         'Inter', -apple-system, system-ui, sans-serif;
+
+  /* Sizing */
+  --max-w:           780px;
+  --header-h:        72px;
+  --drum-h:          96px;
+  --radius:          4px;
+  --radius-lg:       8px;
+
+  /* Transitions */
+  --ease-out:        cubic-bezier(0.19,1,0.22,1);
+  --ease-water:      cubic-bezier(0.65,0,0.35,1);
+  --dur-fast:        0.28s;
+  --dur-med:         0.6s;
+  --dur-slow:        1.4s;
+}
+
+/* ─── Reset ────────────────────────────────────────────── */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:16px; scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body {
+  font-family: var(--font-ui);
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.7;
+  position: relative;
+}
+img { display:block; max-width:100%; height:auto; }
+button { cursor:pointer; border:none; background:none; font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; user-select:none; }
+a { color: var(--gold); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+/* ─── Silk Glow (atmosphere) ───────────────────────────── */
+.silk-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, var(--mist), transparent);
+}
+
+/* ─── Particles Layer ──────────────────────────────────── */
+.particles-layer {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden;
+}
+
+/* ─── Hero ──────────────────────────────────────────────── */
+.hero {
+  position: relative; z-index: 2;
+  min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: var(--silk-dark);
+  text-align: center;
+}
+
+.hero__content { position: relative; z-index: 2; }
+
+.hero__ding {
+  margin: 0 auto 2rem;
+  width: 100px; height: 100px;
+  opacity: 0;
+  animation: dingAppear 1.8s var(--ease-out) 0.3s forwards;
+}
+.hero__ding svg { width: 100%; height: 100%; }
+
+.hero__seal {
+  font-family: var(--font-seal);
+  font-size: 1.2rem; color: var(--gold);
+  letter-spacing: 0.4em;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out) 0.8s forwards;
+  margin-bottom: 1rem;
+}
+
+.hero__title-zh {
+  font-family: var(--font-brush);
+  font-size: clamp(2.4rem, 8vw, 4.5rem);
+  color: var(--chalk-white);
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out) 1.0s forwards;
+  letter-spacing: 0.15em;
+}
+
+.hero__title-en {
+  font-family: var(--font-en);
+  font-size: clamp(1.0rem, 2.8vw, 1.5rem);
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 0.6rem;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out) 1.2s forwards;
+  letter-spacing: 0.08em;
+}
+
+.hero__pinyin {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out) 1.4s forwards;
+}
+
+.hero__cta {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 0.2rem;
+  padding: 0.9rem 2.2rem;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  transition: all var(--dur-fast) ease;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--ease-out) 1.6s forwards;
+}
+.hero__cta:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.hero__cta-sub {
+  font-size: 0.7rem;
+  opacity: 0.6;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ─── Header Bar ───────────────────────────────────────── */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(26,26,34,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--silk-edge);
+  height: var(--header-h);
+}
+.header__inner {
+  max-width: var(--max-w);
+  margin: 0 auto; height: 100%;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 0 1.2rem;
+}
+.header__brand {
+  display: flex; align-items: center; gap: 0.6rem;
+  flex-shrink: 0;
+}
+.header__seal {
+  font-family: var(--font-seal);
+  font-size: 1rem; color: var(--gold);
+  border: 1px solid var(--gold);
+  width: 28px; height: 28px;
+  display: grid; place-items: center;
+  border-radius: 2px;
+  opacity: 0.7;
+}
+.header__title {
+  font-family: var(--font-brush);
+  font-size: 1.0rem; color: var(--chalk-white);
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Chapter tray */
+.chapter-tray {
+  display: flex; gap: 4px;
+  overflow-x: auto;
+  flex: 1;
+  justify-content: center;
+  scrollbar-width: none;
+}
+.chapter-tray::-webkit-scrollbar { display: none; }
+
+.chapter-chip {
+  width: 26px; height: 26px;
+  border-radius: 2px;
+  border: 1px solid var(--silk-edge);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  color: var(--ink-mist);
+  display: grid; place-items: center;
+  transition: all var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+.chapter-chip.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--gold-glow);
+}
+.chapter-chip.visited {
+  border-color: var(--shu-cinnabar);
+  color: var(--shu-cinnabar);
+  opacity: 0.6;
+}
+.chapter-chip[data-kingdom="wei"].active { border-color: var(--wei-slate); color: var(--wei-slate); }
+.chapter-chip[data-kingdom="wu"].active  { border-color: var(--wu-jade); color: var(--wu-jade); }
+
+/* Controls */
+.controls {
+  display: flex; align-items: center; gap: 0.6rem;
+  flex-shrink: 0;
+}
+.lang-toggle {
+  display: flex; gap: 0;
+  border: 1px solid var(--silk-edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.lang-btn {
+  padding: 0.3rem 0.65rem;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-mist);
+  background: transparent;
+  transition: all var(--dur-fast) ease;
+}
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 600;
+}
+.autoplay-btn {
+  display: flex; align-items: center; gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--silk-edge);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  color: var(--ink-mist);
+  transition: all var(--dur-fast) ease;
+}
+.autoplay-btn svg { width: 16px; height: 16px; }
+.autoplay-btn.active {
+  border-color: var(--shu-cinnabar);
+  color: var(--shu-cinnabar);
+  background: var(--shu-glow);
+}
+
+/* ─── Trip Progress (问鼎) ──────────────────────────────── */
+.trip-progress {
+  height: 3px;
+  background: var(--silk-edge);
+  position: sticky; top: var(--header-h);
+  z-index: 99;
+}
+.trip-progress__bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  transition: width var(--dur-med) var(--ease-out);
+}
+
+/* ─── Story ────────────────────────────────────────────── */
+.story {
+  position: relative; z-index: 2;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 3rem 1.2rem 10rem;
+}
+
+.story-chapter { display: none; }
+.story-chapter.active { display: block; }
+
+/* ─── Chapter Badge ────────────────────────────────────── */
+.chapter-badge {
+  text-align: center; margin-bottom: 2rem;
+}
+.chapter-num {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+/* ─── Illustration Frame ───────────────────────────────── */
+.illustration-frame {
+  position: relative;
+  border: 2px solid var(--silk-edge);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+}
+.illustration-frame img {
+  width: 100%;
+  display: block;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+.illustration-frame:hover img { transform: scale(1.015); }
+
+.illustration-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 40%, rgba(26,26,34,0.5) 100%);
+  pointer-events: none;
+}
+.illustration-glow {
+  position: absolute; inset: -20%;
+  background: radial-gradient(circle at center, var(--shu-glow) 0%, transparent 70%);
+  opacity: 0; pointer-events: none;
+  transition: opacity 1.5s ease;
+}
+.illustration-glow[data-kingdom="wei"] {
+  background: radial-gradient(circle at center, rgba(58,64,85,0.3) 0%, transparent 70%);
+}
+.illustration-glow[data-kingdom="wu"] {
+  background: radial-gradient(circle at center, rgba(47,110,94,0.25) 0%, transparent 70%);
+}
+.illustration-glow[data-kingdom="gold"] {
+  background: radial-gradient(circle at center, var(--gold-glow) 0%, transparent 70%);
+}
+.illustration-glow.bloom { opacity: 1; }
+
+/* ─── Chapter Titles ───────────────────────────────────── */
+.chapter-titles {
+  text-align: center; margin-bottom: 2rem;
+}
+.chapter-title-en {
+  font-family: var(--font-en);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--chalk-white);
+  margin-bottom: 0.3rem;
+}
+.chapter-title-zh {
+  font-family: var(--font-brush);
+  font-size: 1.8rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.2rem;
+}
+.chapter-title-pinyin {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ─── Chapter Audio ────────────────────────────────────── */
+.chapter-audio {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+}
+.audio-play-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: grid; place-items: center;
+  color: var(--gold);
+  transition: all var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+.audio-play-btn svg { width: 14px; height: 14px; }
+.audio-play-btn:hover,
+.audio-play-btn.playing {
+  background: var(--gold);
+  color: var(--ink);
+}
+.audio-progress {
+  flex: 1; height: 4px;
+  background: var(--silk-edge);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.audio-progress-fill {
+  height: 100%; width: 0;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+.audio-time {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-mist);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ─── Ding Divider (鼎) ────────────────────────────────── */
+.ding-divider {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0.8rem;
+  margin: 2rem 0;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all var(--dur-med) var(--ease-out);
+}
+.ding-divider.visible {
+  opacity: 1; transform: scale(1);
+}
+.ding-divider__line {
+  flex: 1; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0.3;
+}
+.ding-divider__icon svg {
+  width: 24px; height: 20px;
+}
+
+/* ─── Chapter Content ──────────────────────────────────── */
+.chapter-content { margin-top: 0.5rem; }
+
+.content-en p {
+  font-family: var(--font-en);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--chalk-white);
+  margin-bottom: 1.2rem;
+  text-indent: 2em;
+}
+.content-en p:first-child { text-indent: 0; }
+
+.content-zh-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 1.5rem;
+  align-items: start;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--silk-edge);
+}
+.zh-text {
+  grid-column: 1;
+  font-family: var(--font-zh);
+  font-size: 0.95rem;
+  line-height: 2;
+  color: var(--chalk-white);
+  text-indent: 2em;
+}
+.pinyin-line {
+  grid-column: 2;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 2;
+  color: var(--chalk-muted);
+}
+
+/* ─── Annotation Block (new — not in nezha) ─────────────── */
+.chapter-annotation {
+  margin-top: 2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--silk-mid);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.annotation-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.chapter-annotation p {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--chalk-muted);
+}
+
+/* ─── War-Drum Audio Console (战鼓 / 擂鼓) ─────────────── */
+.drum {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--silk-mid);
+  border-top: 1px solid var(--silk-edge);
+  height: var(--drum-h);
+}
+.drum__inner {
+  max-width: var(--max-w);
+  margin: 0 auto; height: 100%;
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0 1.2rem;
+}
+.drum__label {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 48px;
+  flex-shrink: 0;
+}
+.drum__label-ch {
+  font-family: var(--font-brush);
+  font-size: 0.85rem; color: var(--gold);
+}
+.drum__label-en {
+  font-family: var(--font-ui);
+  font-size: 0.6rem; color: var(--ink-mist);
+}
+
+.drum__play {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: grid; place-items: center;
+  color: var(--gold);
+  transition: all var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+.drum__play svg { width: 16px; height: 16px; }
+.drum__play:hover,
+.drum__play.playing {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.drum__band {
+  flex: 1; height: 6px;
+  background: var(--silk-edge);
+  border-radius: 3px;
+  cursor: pointer;
+  position: relative;
+}
+.drum__fill {
+  height: 100%; width: var(--pct, 0%);
+  background: linear-gradient(90deg, var(--shu-cinnabar), var(--gold));
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+.drum__cursor {
+  position: absolute; top: 50%; left: var(--pct, 0%);
+  transform: translate(-50%, -50%);
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--shu-cinnabar);
+  border: 2px solid var(--gold);
+  transition: left 0.1s linear;
+}
+
+.drum__time {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  color: var(--ink-mist);
+  min-width: 32px;
+  text-align: right;
+}
+
+.drum__nav {
+  display: flex; gap: 0.3rem;
+  flex-shrink: 0;
+}
+.drum__nav button {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--silk-edge);
+  display: grid; place-items: center;
+  color: var(--ink-mist);
+  transition: all var(--dur-fast) ease;
+}
+.drum__nav button:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.drum__nav button:disabled { opacity: 0.3; cursor: default; }
+.drum__nav button svg { width: 14px; height: 14px; }
+
+/* ─── Footer ───────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 3rem 1.2rem 6rem;
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  color: var(--ink-mist);
+  border-top: 1px solid var(--silk-edge);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+.footer p { margin-bottom: 0.3rem; }
+.footer a { color: var(--gold); }
+
+/* ─── Animations ───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dingAppear {
+  0%   { opacity: 0; transform: scale(0.6); }
+  60%  { opacity: 1; transform: scale(1.05); }
+  100% { opacity: 0.7; transform: scale(1); }
+}
+
+/* ─── Responsive ───────────────────────────────────────── */
+/* ─── Language Toggle — show/hide content blocks ────── */
+[data-lang="en"] .content-zh-grid,
+[data-lang="en"] .chapter-title-zh,
+[data-lang="en"] .chapter-title-pinyin { display: none; }
+
+[data-lang="zh"] .content-en,
+[data-lang="zh"] .chapter-title-en { display: none; }
+
+@media (max-width: 768px) {
+  .chapter-tray { display: none; }
+  .header__title { font-size: 0.85rem; }
+  .hero__title-zh { font-size: 2.2rem; }
+  .hero__title-en { font-size: 0.95rem; }
+  .content-zh-grid { grid-template-columns: 1fr; }
+  .pinyin-line { grid-column: 1; margin-top: 0.5rem; }
+  .story { padding: 2rem 1rem 10rem; }
+}
+@media (max-width: 480px) {
+  .drum__label { display: none; }
+  .drum__nav { display: none; }
+  .chapter-title-en { font-size: 1.2rem; }
+  .chapter-title-zh { font-size: 1.4rem; }
+  .content-en p { font-size: 0.95rem; }
+  .zh-text { font-size: 0.85rem; }
+}
